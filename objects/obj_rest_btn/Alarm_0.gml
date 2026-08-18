@@ -16,3 +16,4 @@ global.energy = global.energy + 20
 if(global.energy>100){
 global.energy = 100
 }
+global.turn +=1

@@ -12,3 +12,4 @@ global.agi +=5
 
 global.agi -=5
 }
+global.turn +=1

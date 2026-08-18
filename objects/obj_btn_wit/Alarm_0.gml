@@ -12,3 +12,4 @@ global.wit +=5
 
 global.wit -=5
 }
+global.turn +=1
