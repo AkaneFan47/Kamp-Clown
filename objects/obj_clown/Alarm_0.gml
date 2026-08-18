@@ -1,0 +1,1 @@
+//Make the sound change depending on the clown + change her sprite
