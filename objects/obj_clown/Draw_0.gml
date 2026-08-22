@@ -1,7 +1,6 @@
 // Inherit the parent event
 event_inherited();
 
-
 draw_text(x+100, y-200, $"Strength: {global.str}")
 draw_text(x+100, y-150, $"Stamina: {global.stm}")
 draw_text(x+100, y-100,$"Agility: {global.agi}")

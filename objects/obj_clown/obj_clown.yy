@@ -35,7 +35,10 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":null,
+  "spriteId":{
+    "name":"spr_toccata_sprites",
+    "path":"sprites/spr_toccata_sprites/spr_toccata_sprites.yy",
+  },
   "spriteMaskId":null,
   "visible":true,
 }

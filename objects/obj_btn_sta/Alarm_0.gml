@@ -7,7 +7,7 @@ if(rndNum<global.energy){
 	global.energy = global.energy - 20
 	global.energy -= rndNum
 	
-global.stm +=5
+	global.stm +=5
 }else{
 	
 	global.energy = global.energy + 5

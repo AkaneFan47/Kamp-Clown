@@ -1,10 +1,15 @@
 audio_stop_sound(snd_explosion);
-rndNum = random(49)
+rndNum = random(53)
 
 if(rndNum<global.energy){
-	global.energy = global.energy - 20
+
 	global.agi += floor(rndNum)
-global.agi +=5
+
+	rndNum = random(14)
+	global.energy = global.energy - 20
+	global.energy -= rndNum
+	
+	global.agi +=5
 }else{
 	
 	global.energy = global.energy + 5

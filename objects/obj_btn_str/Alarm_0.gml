@@ -1,6 +1,6 @@
 
 audio_stop_sound(snd_explosion);
-rndNum = random(49)
+rndNum = random(54)
 
 if(rndNum<global.energy){
 	global.str += floor(rndNum)
