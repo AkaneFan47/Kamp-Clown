@@ -26,6 +26,68 @@ if setup == false{
 		// get x position for textbox
 	
 		text_x_offset[p] = 44;
+		
+		//setting each individual character to see where to do line breaks
+		for (var c = 0; c < text_length[p]; c++){
+			
+			var _char_pos = c +1;
+			
+			
+			char[c,p] = string_char_at(text[p],_char_pos);
+			
+			//get current width of line
+			var _txtUpToChar = string_copy(text[p],1,_char_pos);
+			var _currentTxtW = string_width(_txtUpToChar) - string_width(char[c,p]);
+			
+			//get last free space
+			if char[c,p] == " " {
+			last_free_space = _char_pos + 1;
+			}
+			
+			//get line breaks
+			
+			if (_currentTxtW - lineBreak_offset[p] > line_width){
+				lineBreak_pos[lineBreak_num[p],p] = last_free_space;
+				lineBreak_num[p]++;
+				var _txtUptoLastSpace = string_copy(text[p],1,last_free_space);
+				var _lastFreeSpaceStr = string_char_at(text[p],last_free_space);
+				lineBreak_offset[p] = string_width(_txtUptoLastSpace) - string_width(_lastFreeSpaceStr);
+				}
+			
+			
+			}
+		
+		
+			//getting each characters position
+			for (var c = 0; c < text_length[p]; c++){
+				var _char_pos = c + 1
+				var _txt_x = textbox_x + text_x_offset[p] + border;
+				var _txt_y = textbox_y + border;
+				
+				var _txtUpToChar = string_copy(text[p],1,_char_pos);
+				var _currentTxtW = string_width(_txtUpToChar) - string_width(char[c,p]);
+				var _txtLine = 0;
+				
+				//compensate for string breaks
+				for (var lb = 0; lb < lineBreak_num[p]; lb++){
+					//if current looping character is after a line break
+					if (_char_pos >= lineBreak_pos[lb,p]){
+						var _str_copy = string_copy(text[p], lineBreak_pos[lb,p], _char_pos - lineBreak_pos[lb,p]);
+						_currentTxtW = string_width(_str_copy)
+						
+						//record "line" this character should be on
+						_txtLine = lb +1; //lb starts at 0;
+					}
+		 
+				}
+				
+				//add to the x and y coordinates based on the new info
+				
+				charX[c,p] = _txt_x + _currentTxtW;
+				charY[c,p] = _txt_y + _txtLine * line_sep
+				
+			}
+		
 		}
 	
 	
@@ -127,5 +189,9 @@ if(draw_char == text_length[page] && page == page_number - 1){
 
  
 //draw the text
-var _drawText = string_copy(text[page], 1, draw_char)
-draw_text_ext(textbox_x + text_x_offset[page] + border, textbox_y + border, _drawText, line_sep,line_width )
+
+for (var c = 0; c < draw_char; c++){
+
+	//the text
+	draw_text(charX[c,page], charY[c,page], char[c,page]);
+}

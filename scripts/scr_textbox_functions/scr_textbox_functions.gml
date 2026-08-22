@@ -9,7 +9,8 @@ function scr_set_defaults_for_text(){
 /// @param string
 
 function scr_text(_text){
-
+	
+scr_set_defaults_for_text();
 text[page_number] = _text;
 
 page_number++;
