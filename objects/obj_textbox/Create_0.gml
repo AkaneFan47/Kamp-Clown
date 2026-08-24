@@ -6,7 +6,8 @@ border = 20;
 line_sep = 24;
 line_width = textbox_width - border *2;
 
-txtb_spr = spr_textboxTest;
+txtb_spr[0] = spr_textboxTest;
+
 txtb_img = 0;
 txtb_img_speed= 1;
 
@@ -34,8 +35,15 @@ text_x_offset[0] = 483
 
 setup = false;
 
+//sound
+snd_delay = 4;
+snd_count = snd_delay;
+
+	
+
 //effects
 scr_set_defaults_for_text()
 last_free_space = 0;
-
+text_pauseTimer = 0;
+text_pause_time = 16;
 

@@ -23,9 +23,36 @@ if setup == false{
 		for(var p = 0; p< page_number; p++){
 		text_length[p] = string_length(text[p]);
 	
-		// get x position for textbox
-	
+		//center portrait and default
 		text_x_offset[p] = 44;
+		portrait_x_OffSet[p] = 683
+	
+
+		//left portrait
+		if (speakerSide[p] == 2){
+			portrait_x_OffSet[p] = 341.5
+		} 
+		
+		//right portrait
+		if (speakerSide[p] == 3){
+			portrait_x_OffSet[p] = 1024.5
+		}
+		
+		//1/3 portrait
+		if (speakerSide[p] == 4){
+			portrait_x_OffSet[p] = 512.25
+		}
+		
+		//2/3 portrait
+		if (speakerSide[p] == 5){
+			portrait_x_OffSet[p] = 853.75
+		}
+		
+		
+		// get x position for textbox
+		text_x_offset[p] = 44;
+		
+		
 		
 		//setting each individual character to see where to do line breaks
 		for (var c = 0; c < text_length[p]; c++){
@@ -96,12 +123,36 @@ if setup == false{
 
 //typing text
 
-if(draw_char < text_length[page]){
+if (text_pauseTimer <= 0){
 
-draw_char+= text_speed
-draw_char = clamp(draw_char,0,text_length[page])
+	if(draw_char < text_length[page]){
+
+	draw_char+= text_speed
+	draw_char = clamp(draw_char,0,text_length[page])
+
+	var _checkChar = string_char_at(text[page], draw_char);
+
+		if(_checkChar == "." ||_checkChar == "?" ||_checkChar == "!" ){
+			text_pauseTimer = text_pause_time
+			if !audio_is_playing(snd[page]){
+				audio_play_sound(snd[page],8,false,1,0,1.1);
+				}
+		} else{
+		// typing sound
+		if snd_count < snd_delay{
+				snd_count++;
+			}else{
+			snd_count=0;
+			audio_play_sound(snd[page],8,false);
+			}
+		}
+
 }
 
+} else{
+text_pauseTimer--;
+
+}
 
 //flip through pages
 
@@ -142,11 +193,25 @@ var _txtb_x = textbox_x + text_x_offset[page]
 var _txtb_y = textbox_y
 
 txtb_img += txtb_img_speed
-txtb_spr_w = sprite_get_width(txtb_spr)
-txtb_spr_h = sprite_get_height(txtb_spr)
+txtb_spr_w = sprite_get_width(txtb_spr[page])
+txtb_spr_h = sprite_get_height(txtb_spr[page])
+
+//draw speaker
+if speaker_Sprite[page] != noone{
+	sprite_index = speaker_Sprite[page]
+	var _speakerX = portrait_x_OffSet[page]
+	spr_index = spr_id[page]
+
+	
+	//draw the speaker
+	//draw_sprite_ext(txtb_spr[page],txtb_img,_speakerX,textbox_y,speakerSide[page],1,0,c_white,1)
+	//draw_sprite_ext(sprite_index,image_index,_speakerX, textbox_y, )
+	draw_sprite_ext(sprite_index,spr_index,_speakerX,1152, 4.4,4.4,0,c_white,1)
+}
+
 
 //draw back of textbox
-draw_sprite_ext(txtb_spr, txtb_img, _txtb_x,_txtb_y, textbox_width/txtb_spr_w,textbox_height/txtb_spr_h, 0, c_white,1)
+draw_sprite_ext(txtb_spr[page], txtb_img, _txtb_x,_txtb_y, textbox_width/txtb_spr_w,textbox_height/txtb_spr_h, 0, c_white,1)
 
 
 
@@ -167,7 +232,7 @@ if(draw_char == text_length[page] && page == page_number - 1){
 	for (var op = 0; op < option_number; op++){
 	//option box
 	var _o_w = string_width(option[op]) + _op_bord * 2
-	draw_sprite_ext(txtb_spr, txtb_img,_txtb_x + 48,_txtb_y - _op_space * option_number + _op_space*op, _o_w/txtb_spr_w, (_op_space - 3)/txtb_spr_h,0,c_white,1);
+	draw_sprite_ext(txtb_spr[page], txtb_img,_txtb_x + 48,_txtb_y - _op_space * option_number + _op_space*op, _o_w/txtb_spr_w, (_op_space - 3)/txtb_spr_h,0,c_white,1);
 	
 	// selection
 	//figure out how to highlight it

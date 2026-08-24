@@ -1,5 +1,5 @@
 var energyWODec = string_format(global.energy, 2, 0)
-draw_set_font(mcFont)
+draw_set_font(mcFont_bigger)
 draw_self()
 draw_set_colour(c_green)
 draw_text(x+25, y, energyWODec)
