@@ -3,6 +3,21 @@ function scr_set_defaults_for_text(){
 	lineBreak_num[page_number] = 0;
 	lineBreak_offset[page_number] = 0; 
 	
+	//varible for every letter
+	for (var c=0; c< 500; c++){
+	col_1[c,page_number] = c_white
+	col_2[c,page_number] = c_white
+	col_3[c,page_number] = c_white
+	col_4[c,page_number] = c_white
+	
+	floatText[c,page_number] = 0;
+	floatDir[c,page_number] = c*20;
+	
+	shakeText[c,page_number] = 0;
+	shakeDir[c,page_number] = irandom(360);
+	shakeTimer[c,page_number] = irandom(4);
+	}
+	
 	txtb_spr[page_number] = spr_textboxTest;
 	speaker_Sprite[page_number] = noone;
 
@@ -14,6 +29,48 @@ function scr_set_defaults_for_text(){
 	
 	snd[page_number] = snd_vc1;
 }
+
+
+
+//text vfx
+
+///@param 1st_char
+///@param last_char
+///@param color1
+///@param col2
+///@param col3
+///@param col4
+function scr_textColor(_start, _end, _col1,_col2,_col3,_col4){
+	
+	for (var c = _start; c <= _end; c++){
+	col_1[c,page_number-1]= _col1
+	col_2[c,page_number-1]= _col2
+	col_3[c,page_number-1]= _col3
+	col_4[c,page_number-1]= _col4
+	}
+
+}
+
+///@param 1st_char
+///@param last_char
+function scr_textFloat(_start, _end){
+	for (var c = _start; c <= _end; c++){
+	floatText[c,page_number-1] = true;
+
+	}  
+
+}
+
+///@param 1st_char
+///@param last_char
+function scr_textShake(_start, _end){
+	for (var c = _start; c <= _end; c++){
+	shakeText[c,page_number-1] = true;
+
+	}  
+
+}
+
 
 /// @param string
 /// @param [character]
@@ -33,6 +90,21 @@ if argument_count >1 {
 		speaker_Sprite[page_number] = spr_toccata_sprites
 		
 		snd[page_number] = snd_tct1
+	
+		break;
+		
+		case "jello":
+		//speaker_Sprite[page_number] = spr_toccata_sprites
+		
+		snd[page_number] = snd_jloTalk
+	
+		break;
+		
+		
+		case "ring":
+		//speaker_Sprite[page_number] = spr_toccata_sprites
+		
+		snd[page_number] = snd_rngTalk
 	
 		break;
 	

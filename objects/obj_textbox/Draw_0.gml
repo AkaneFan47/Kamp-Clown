@@ -143,7 +143,9 @@ if (text_pauseTimer <= 0){
 				snd_count++;
 			}else{
 			snd_count=0;
-			audio_play_sound(snd[page],8,false);
+			
+			randomPitch= random_range(0.9,1.06)
+			audio_play_sound(snd[page],8,false,1,0,randomPitch);
 			}
 		}
 
@@ -256,7 +258,31 @@ if(draw_char == text_length[page] && page == page_number - 1){
 //draw the text
 
 for (var c = 0; c < draw_char; c++){
-
+	
+	//special stuff
+	//floating stuff
+	var _floatY = 0;
+	
+	if (floatText[c,page] == true){
+		floatDir[c,page] += -6;
+		//multiply it by how much you want to float the text
+		_floatY = dsin(floatDir[c,page])*4;
+	}
+	
+	
+	//shake stuff
+	var _shakeX = 0;
+	var _shakeY = 0;
+	if (shakeText[c,page] == true){
+		shakeTimer[c,page] --;
+		if shakeTimer[c,page] <= 0{
+			shakeTimer[c,page] = irandom_range(4, 8)
+			shakeDir[c,page] = irandom(360)
+		}
+		_shakeX = lengthdir_x(1,shakeDir[c,page])
+		_shakeY = lengthdir_y(1,shakeDir[c,page])
+	}
+	
 	//the text
-	draw_text(charX[c,page], charY[c,page], char[c,page]);
+	draw_text_colour(charX[c,page] + _shakeX, charY[c,page] + _floatY + _shakeY, char[c,page],col_1[c,page] ,col_2[c,page] ,col_3[c,page] ,col_4[c,page] ,1);
 }

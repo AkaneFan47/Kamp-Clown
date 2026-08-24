@@ -38,7 +38,7 @@ setup = false;
 //sound
 snd_delay = 4;
 snd_count = snd_delay;
-
+randomPitch = 1
 	
 
 //effects

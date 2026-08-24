@@ -1,6 +1,6 @@
 {
   "$GMSound":"v2",
-  "%Name":"snd_tct4",
+  "%Name":"snd_rngTalk",
   "audioGroupId":{
     "name":"audiogroup_default",
     "path":"audiogroups/audiogroup_default",
@@ -10,9 +10,9 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.089977324,
+  "duration":0.0869161,
   "exportDir":"",
-  "name":"snd_tct4",
+  "name":"snd_rngTalk",
   "parent":{
     "name":"Sounds",
     "path":"folders/Sounds.yy",
@@ -21,6 +21,6 @@
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"snd_tct4.ogg",
+  "soundFile":"snd_rngTalk.ogg",
   "volume":1.0,
 }
