@@ -18,7 +18,7 @@ function scr_set_defaults_for_text(){
 	shakeTimer[c,page_number] = irandom(4);
 	}
 	
-	txtb_spr[page_number] = spr_textboxTest;
+	txtb_spr[page_number] = spr_textbox1;
 	speaker_Sprite[page_number] = noone;
 
 	spr_id[page_number] = 0;	
@@ -28,6 +28,12 @@ function scr_set_defaults_for_text(){
 	
 	
 	snd[page_number] = snd_vc1;
+	
+	//Which draw of the 5 to draw the sprite in
+	spriteDrawNum[page_number] = 0;
+	charSprite[page_number] = noone;
+	charSprIndex[page_number] = 0;
+	charSprLocation[page_number] = 0;
 }
 
 
@@ -60,6 +66,8 @@ function scr_textFloat(_start, _end){
 	}  
 
 }
+	
+
 
 ///@param 1st_char
 ///@param last_char
@@ -75,7 +83,10 @@ function scr_textShake(_start, _end){
 /// @param string
 /// @param [character]
 /// @param [sprite_index] the frame in which the sprite is located
-/// @param [speaker side]
+/// @param [speaker_side] where the sprite is located
+/// @param [char2] 2nd character shown
+/// @param [spr_index2] frame of sprite
+/// @param [2ndcharacter_side] where the 2nd character is
 function scr_text(_text){
 	
 scr_set_defaults_for_text();
@@ -94,7 +105,7 @@ if argument_count >1 {
 		break;
 		
 		case "jello":
-		//speaker_Sprite[page_number] = spr_toccata_sprites
+		speaker_Sprite[page_number] = spr_jelloSprites
 		
 		snd[page_number] = snd_jloTalk
 	
@@ -107,7 +118,87 @@ if argument_count >1 {
 		snd[page_number] = snd_rngTalk
 	
 		break;
+		
+		case "abbey":
+		speaker_Sprite[page_number] = spr_abbey_Sprites
+		
+		snd[page_number] = snd_abyTalk
 	
+		break;
+	
+		case "pink":
+		//speaker_Sprite[page_number] = spr_toccata_sprites
+		
+		snd[page_number] = snd_pnkTalk
+	
+		break;
+		
+		case "copper":
+		//speaker_Sprite[page_number] = spr_toccata_sprites
+		
+		snd[page_number] = snd_cprTalk
+	
+		break;
+		
+		case "genesis":
+		speaker_Sprite[page_number] = spr_genesisSprites
+		
+		snd[page_number] = snd_gnsTalk
+	
+		break;
+		
+		case "plum":
+		//speaker_Sprite[page_number] = spr_toccata_sprites
+		
+		snd[page_number] = snd_plmTalk
+	
+		break;
+		
+		case "emma":
+		speaker_Sprite[page_number] = spr_emma_sprites
+		
+		snd[page_number] = snd_emaTalk
+	
+		break;
+		
+		case "radio":
+		speaker_Sprite[page_number] = spr_radio_sprites
+		
+		snd[page_number] = snd_rdhTalk
+	
+		break;
+		
+		
+		
+//--------------------------- Ringmaster talking with char sprites --------------------//
+		case "ringT":
+		speaker_Sprite[page_number] = spr_toccata_sprites
+		
+		snd[page_number] = snd_rngTalk
+		break;
+		
+		case "ringJ":
+		speaker_Sprite[page_number] = spr_jelloSprites
+		
+		snd[page_number] = snd_rngTalk
+		break;
+		case "ringA":
+		speaker_Sprite[page_number] = spr_abbey_Sprites
+		
+		snd[page_number] = snd_rngTalk
+		break;
+		
+		case "ringR":
+		speaker_Sprite[page_number] = spr_radio_sprites
+		
+		snd[page_number] = snd_rngTalk
+		break;
+		case "ringE":
+		speaker_Sprite[page_number] = spr_emma_sprites
+		
+		snd[page_number] = snd_rngTalk
+		break;
+		
 	
 	}
 	
@@ -122,15 +213,91 @@ if argument_count >1 {
 
 }
 
+if argument_count >3{
+
+	switch(argument[4]){
+		
+			case "toccata":
+			charSprite[page_number] = spr_toccata_sprites
+			break;
+		
+			case "jello":
+			charSprite[page_number] = spr_jelloSprites
+			break;
+			
+			case "abbey":
+			charSprite[page_number] = spr_abbey_Sprites
+		
+	
+			break;
+	
+			case "pink":
+			//charSprite[page_number] = spr_toccata_sprites
+	
+			break;
+		
+			case "copper":
+			//charSprite[page_number] = spr_toccata_sprites
+	
+			break;
+		
+			case "genesis":
+			charSprite[page_number] = spr_genesisSprites
+		
+			break;
+		
+			case "plum":
+			//charSprite[page_number] = spr_toccata_sprites
+		
+			break;
+		
+			case "emma":
+			charSprite[page_number] = spr_emma_sprites
+		
+			break;
+		
+			case "radio":
+			charSprite[page_number] = spr_radio_sprites
+		
+			break;
+		
+	}
+	
+	if(argument[5]){
+		charSprIndex[page_number] = argument[5]
+	}
+	
+	if(argument[6]){
+		charSprLocation[page_number] = 683
+	
+
+		//left portrait
+		if (argument[6] == 2){
+			charSprLocation[page_number] = 341.5
+		} 
+		
+		//right portrait
+		if (argument[6] == 3){
+			charSprLocation[page_number] = 1024.5
+		}
+		
+		//1/3 portrait
+		if (argument[6] == 4){
+			charSprLocation[page_number] = 512.25
+		}
+		
+		//2/3 portrait
+		if (argument[6] == 5){
+			charSprLocation[page_number] = 853.75
+		}
+	}
+	
+	
+}
 
 page_number++;
 
 }
-
-
-
-
-
 
 
 /// @param option
@@ -143,6 +310,11 @@ option_number++;
 }
 
 
+
+function scr_sprite(){
+
+}
+
 /// @param text_id
 function create_textbox(_text_id){
 
@@ -154,3 +326,118 @@ function create_textbox(_text_id){
 
 
 
+
+	/*
+/// @param ShowSprite_number Which draw_ext to draw (2-5)
+/// @param Sprite
+/// @param [Sprite_Index]
+/// @param [Speaker_Side]
+function scr_showSprite(_spriteNumber2, _sprite2, _spriteIndex2, _speakderSide2){
+ 
+
+scr_set_defaults_for_text();
+
+spriteDrawNum[page_number] = argument[0]
+
+switch(argument[1]){
+		
+		case "toccata":
+		charSprite[page_number] = spr_toccata_sprites;
+		break;
+	
+
+		case "jello":
+		speaker_Sprite[page_number] = spr_jelloSprites
+		
+		break;
+		
+		
+		case "ring":
+		//speaker_Sprite[page_number] = spr_toccata_sprites
+		
+		break;
+		
+		case "abbey":
+		speaker_Sprite[page_number] = spr_abbey_Sprites
+		
+		break;
+	
+		case "pink":
+		//speaker_Sprite[page_number] = spr_toccata_sprites
+		
+		break;
+		
+		case "copper":
+		//speaker_Sprite[page_number] = spr_toccata_sprites
+	
+		break;
+		
+		case "genesis":
+		//speaker_Sprite[page_number] = spr_toccata_sprites
+		
+		break;
+		
+		case "plum":
+		//speaker_Sprite[page_number] = spr_toccata_sprites
+	
+	
+		break;
+		
+		case "emma":
+		speaker_Sprite[page_number] = spr_emma_sprites
+	
+	
+		break;
+		
+		case "radio":
+		charSprite[page_number] = spr_radio_sprites
+	
+		break;
+	
+	}
+	
+	if argument_count >1 {
+	
+	
+	//charSprite[page_number] = _sprite2
+	charSprIndex[page_number] = _spriteIndex2
+	//charSprLocation[page_number] = _speakderSide2
+	
+	
+	//center portrait and default
+		
+		charSprLocation[page_number] = 683
+	
+
+		//left portrait
+		if (_speakderSide2 == 2){
+			charSprLocation[page_number] = 341.5
+		} 
+		
+		//right portrait
+		if (_speakderSide2 == 3){
+			charSprLocation[page_number] = 1024.5
+		}
+		
+		//1/3 portrait
+		if (_speakderSide2 == 4){
+			charSprLocation[page_number] = 512.25
+		}
+		
+		//2/3 portrait
+		if (_speakderSide2 == 5){
+			charSprLocation[page_number] = 853.75
+		}
+		
+	//$"Turn: {global.turn}"
+//	charSprLocation[page_number]
+
+
+	
+	
+	}
+	
+	show_debug_message($"Current Sprite:{charSprite[page_number]}")
+	
+}
+*/

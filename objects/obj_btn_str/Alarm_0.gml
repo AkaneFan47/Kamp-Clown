@@ -1,13 +1,21 @@
 
 audio_stop_sound(snd_explosion);
-rndNum = random(54)
+rndNum = irandom(54)
 
 if(rndNum<global.energy){
 	global.str += floor(rndNum)
-	rndNum = random(14)
-	global.energy = global.energy - 20
+	rndNum = irandom(14)
+	global.energy = global.energy - 11
 	global.energy -= rndNum
 	global.str +=5
+	
+	if global.energy < 0 {
+	global.energy = 0;
+	}
+	
+	global.eventTime = true;
+	room_goto(EventROom);
+	
 }else{
 	
 	global.energy = global.energy + 5

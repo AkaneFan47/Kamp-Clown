@@ -14,8 +14,8 @@
   "name":"obj_btn_parent",
   "overriddenProperties":[],
   "parent":{
-    "name":"Training Objects",
-    "path":"folders/Objects/Training Objects.yy",
+    "name":"Objects",
+    "path":"folders/Objects.yy",
   },
   "parentObjectId":null,
   "persistent":false,

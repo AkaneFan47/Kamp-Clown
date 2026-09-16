@@ -14,8 +14,8 @@
   "exportDir":"",
   "name":"snd_vc1",
   "parent":{
-    "name":"Sounds",
-    "path":"folders/Sounds.yy",
+    "name":"TalkSFX",
+    "path":"folders/Sounds/TalkSFX.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

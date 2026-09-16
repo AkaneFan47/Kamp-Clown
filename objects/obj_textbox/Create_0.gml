@@ -1,15 +1,15 @@
 depth = -999;
 
 textbox_width = 640;
-textbox_height = 160;
-border = 20;
+textbox_height = 220;
+border = 16;
 line_sep = 24;
 line_width = textbox_width - border *2;
 
-txtb_spr[0] = spr_textboxTest;
+txtb_spr[0] = spr_textbox3;
 
 txtb_img = 0;
-txtb_img_speed= 1;
+txtb_img_speed= 0.2;
 
 text_x_offset[0] = 483;
 //the text
@@ -46,4 +46,5 @@ scr_set_defaults_for_text()
 last_free_space = 0;
 text_pauseTimer = 0;
 text_pause_time = 16;
+
 

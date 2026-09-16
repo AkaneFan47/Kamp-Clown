@@ -1,0 +1,2 @@
+
+drawSprite = false;

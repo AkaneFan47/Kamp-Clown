@@ -1,0 +1,7 @@
+// Inherit the parent event
+event_inherited();
+
+// moveClown = 16;
+
+image_yscale = 1
+image_xscale = 1

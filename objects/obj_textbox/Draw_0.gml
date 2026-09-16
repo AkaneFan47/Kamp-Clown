@@ -1,4 +1,4 @@
-acceptKey = keyboard_check_pressed(vk_space) //|| keyboard_check_pressed(ord("z"))
+acceptKey = keyboard_check_pressed(vk_space) || keyboard_check_pressed(ord("Z"))|| keyboard_check_pressed(vk_enter) || mouse_check_button_pressed(mb_left) || keyboard_check(vk_control)
 
 
 
@@ -89,7 +89,7 @@ if setup == false{
 			for (var c = 0; c < text_length[p]; c++){
 				var _char_pos = c + 1
 				var _txt_x = textbox_x + text_x_offset[p] + border;
-				var _txt_y = textbox_y + border;
+				var _txt_y = textbox_y + border - 20;
 				
 				var _txtUpToChar = string_copy(text[p],1,_char_pos);
 				var _currentTxtW = string_width(_txtUpToChar) - string_width(char[c,p]);
@@ -172,6 +172,8 @@ if acceptKey{
 			//link text for options
 			if option_number > 0 {
 				create_textbox(option_link_id[option_pos]);
+			}else{	
+				global.eventTime = false;
 			}
 			
 		instance_destroy();
@@ -200,7 +202,7 @@ txtb_spr_h = sprite_get_height(txtb_spr[page])
 
 //draw speaker
 if speaker_Sprite[page] != noone{
-	sprite_index = speaker_Sprite[page]
+	sprite_indexs = speaker_Sprite[page]
 	var _speakerX = portrait_x_OffSet[page]
 	spr_index = spr_id[page]
 
@@ -208,12 +210,28 @@ if speaker_Sprite[page] != noone{
 	//draw the speaker
 	//draw_sprite_ext(txtb_spr[page],txtb_img,_speakerX,textbox_y,speakerSide[page],1,0,c_white,1)
 	//draw_sprite_ext(sprite_index,image_index,_speakerX, textbox_y, )
-	draw_sprite_ext(sprite_index,spr_index,_speakerX,1152, 4.4,4.4,0,c_white,1)
+	draw_sprite_ext(sprite_indexs,spr_index,_speakerX,1152, 4.4,4.4,0,c_white,1)
+	
+	
+	if (charSprite[page] != noone){
+	show_debug_message($"Current Sprite 2:{charSprite[page]}")
+	spriteIndex = charSprite[page]
+	var _speakerX2 = charSprLocation[page]
+	sprIndex = charSprIndex[page]
+
+	draw_sprite_ext(spriteIndex,sprIndex,_speakerX2,1152,4.4,4.4,0,c_white,1)
+
+	}
+	//draw_sprite_ext(spr_radio_sprites,0,_speakerX,1152,4.4,4.4,0,c_white,1)
+	
 }
 
 
+
+	
+
 //draw back of textbox
-draw_sprite_ext(txtb_spr[page], txtb_img, _txtb_x,_txtb_y, textbox_width/txtb_spr_w,textbox_height/txtb_spr_h, 0, c_white,1)
+draw_sprite_ext(txtb_spr[page], txtb_img, _txtb_x + 100,_txtb_y, (textbox_width + 75)/txtb_spr_w,textbox_height/txtb_spr_h, 0, c_white,1)
 
 
 
@@ -234,7 +252,7 @@ if(draw_char == text_length[page] && page == page_number - 1){
 	for (var op = 0; op < option_number; op++){
 	//option box
 	var _o_w = string_width(option[op]) + _op_bord * 2
-	draw_sprite_ext(txtb_spr[page], txtb_img,_txtb_x + 48,_txtb_y - _op_space * option_number + _op_space*op, _o_w/txtb_spr_w, (_op_space - 3)/txtb_spr_h,0,c_white,1);
+	draw_sprite_ext(txtb_spr[page], txtb_img,_txtb_x + 48,_txtb_y - _op_space * option_number + _op_space*op, (_o_w + 50)/txtb_spr_w, (_op_space - 3)/txtb_spr_h,0,c_white,1);
 	
 	// selection
 	//figure out how to highlight it
