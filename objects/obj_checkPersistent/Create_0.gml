@@ -1,0 +1,1 @@
+ global.ring1 = false;

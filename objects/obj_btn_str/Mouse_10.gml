@@ -3,9 +3,9 @@ event_inherited();
 
 //PlaySoundWhenHovered
 
-audio_stop_sound(snd_bell_C);
-audio_play_sound(snd_bell_C,1,false)
-audio_sound_pitch(snd_bell_C,1.33483955699)
+audio_stop_sound(global.hover);
+audio_play_sound(global.hover,1,false)
+audio_sound_pitch(global.hover,1.33483955699)
 
 global.strFail = true;
 if(global.energy <= 54){

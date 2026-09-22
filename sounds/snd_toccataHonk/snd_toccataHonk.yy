@@ -14,8 +14,8 @@
   "exportDir":"",
   "name":"snd_toccataHonk",
   "parent":{
-    "name":"Sounds",
-    "path":"folders/Sounds.yy",
+    "name":"Honks",
+    "path":"folders/Sounds/Honks.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

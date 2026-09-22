@@ -14,8 +14,8 @@
   "exportDir":"",
   "name":"snd_bell_C",
   "parent":{
-    "name":"Sounds",
-    "path":"folders/Sounds.yy",
+    "name":"HoverSFX",
+    "path":"folders/Sounds/HoverSFX.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

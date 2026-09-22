@@ -36,8 +36,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_test_agi",
-    "path":"sprites/spr_test_agi/spr_test_agi.yy",
+    "name":"spr_exit_btn",
+    "path":"sprites/spr_exit_btn/spr_exit_btn.yy",
   },
   "spriteMaskId":null,
   "visible":true,

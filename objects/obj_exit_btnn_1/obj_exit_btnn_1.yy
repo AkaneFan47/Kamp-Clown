@@ -36,8 +36,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_exit_btn",
-    "path":"sprites/spr_exit_btn/spr_exit_btn.yy",
+    "name":"spr_exit_btn_2",
+    "path":"sprites/spr_exit_btn_2/spr_exit_btn_2.yy",
   },
   "spriteMaskId":null,
   "visible":true,

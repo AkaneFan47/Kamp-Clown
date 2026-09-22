@@ -3,7 +3,8 @@ up_key = keyboard_check_pressed(vk_up)
 down_key = keyboard_check_pressed(vk_down)
 accept_key = keyboard_check_pressed(vk_space) || keyboard_check_pressed(ord("Z"))|| keyboard_check_pressed(vk_enter) || mouse_check_button_pressed(mb_left) || keyboard_check(vk_control)
 
-
+instance_destroy(obj_energyBar)
+instance_destroy(obj_turn)
 
 
 op_length = array_length(option[menu_level]); 
@@ -41,9 +42,13 @@ if accept_key{
 		case 1:
 		switch(pos){
 			
-			case 0: break;
-	
-			case 1: break;
+			case 0: 
+			window_set_fullscreen(true)
+			break;
+			
+			case 1: 
+			
+			break;
 	
 			case 2:
 			break;

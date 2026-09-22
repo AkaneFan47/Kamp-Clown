@@ -37,8 +37,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_toccata_sprites",
-    "path":"sprites/spr_toccata_sprites/spr_toccata_sprites.yy",
+    "name":"spr_empty",
+    "path":"sprites/spr_empty/spr_empty.yy",
   },
   "spriteMaskId":null,
   "visible":true,
