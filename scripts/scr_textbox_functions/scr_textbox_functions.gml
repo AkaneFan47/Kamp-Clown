@@ -82,10 +82,10 @@ function scr_textShake(_start, _end){
 
 /// @param string
 /// @param [character]
-/// @param [sprite_index] the frame in which the sprite is located
+/// @param [sprite_index] the frame in which the sprite is located, 999 shows no sprite
 /// @param [speaker_side] where the sprite is located
 /// @param [char2] 2nd character shown
-/// @param [spr_index2] frame of sprite
+/// @param [spr_index2] frame of sprite, 999 shows no sprite
 /// @param [2ndcharacter_side] where the 2nd character is
 function scr_text(_text){
 	
@@ -127,7 +127,7 @@ if argument_count >1 {
 		break;
 	
 		case "pink":
-		//speaker_Sprite[page_number] = spr_toccata_sprites
+		speaker_Sprite[page_number] = spr_pink_sprites
 		
 		snd[page_number] = snd_pnkTalk
 	
@@ -168,6 +168,13 @@ if argument_count >1 {
 	
 		break;
 		
+		case "sarmy":
+		speaker_Sprite[page_number] = spr_sarmySprites
+		
+		snd[page_number] = snd_srmyTalk
+	
+		break;
+		
 		
 		
 //--------------------------- Ringmaster talking with char sprites --------------------//
@@ -203,7 +210,13 @@ if argument_count >1 {
 	}
 	
 	if(argument[2]){
+		show_debug_message($"Current Sprite:{speaker_Sprite[page_number]}")
+		if (argument[2] == 999){
+		speaker_Sprite[page_number] = spr_empty
+		} else{
 		spr_id[page_number] = argument[2]
+		}
+		show_debug_message($"Current Sprite:{speaker_Sprite[page_number]}")
 	}
 	
 	if(argument[3]){
@@ -232,7 +245,7 @@ if argument_count >3{
 			break;
 	
 			case "pink":
-			//charSprite[page_number] = spr_toccata_sprites
+			charSprite[page_number] = spr_pink_sprites
 	
 			break;
 		
@@ -260,6 +273,13 @@ if argument_count >3{
 			charSprite[page_number] = spr_radio_sprites
 		
 			break;
+			case "sarmy":
+			charSprite[page_number] = spr_sarmySprites
+		
+	
+	
+			break;
+		
 		
 	}
 	
@@ -311,9 +331,6 @@ option_number++;
 
 
 
-function scr_sprite(){
-
-}
 
 /// @param text_id
 function create_textbox(_text_id){

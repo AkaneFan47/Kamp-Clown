@@ -4,11 +4,11 @@ function scr_gameText(_text_id){
 switch(_text_id){
 
 	case"test1":
-		scr_text("Hi, Im toccata", "toccata", 2, 2);
-			scr_textShake(7,14)
-			scr_text("Your Jordans... are fake as fuck.", "genesis",10,1);
+		scr_text("I'm gonna kill myself...", "pink",999);
+			scr_textShake(10,14)
+			scr_text("Your Jordans... are fake as fuck.", "genesis",999,1);
 			scr_textFloat(20,32);scr_textColor(20,32,c_red,c_red,c_orange,c_orange);
-		scr_text("Hi, Im abbey road!", "abbey",1,3);
+		scr_text("i like porn! especially gay porn! #fujoshi4life", "sarmy",19);
 		scr_text("Hi, Im jello! I speak for da trees!", "jello",1);
 		scr_textFloat(2,6);
 		scr_text("Hi, Im Emma...!", "emma");
@@ -99,6 +99,37 @@ switch(_text_id){
 	scr_options("Bow instead","toccata1 - bow")
 	
 	break;
+	
+	case "musicTest":
+	
+	audio_play_sound(mus_question1,1,true)
+	audio_play_sound(mus_question2,2,true,0)
+	audio_play_sound(mus_question3,3,true,0)
+	audio_play_sound(mus_question4,4,true,0)
+	audio_play_sound(mus_question5,5,true,0)
+	
+	scr_text("Testing")
+	scr_options("Test","musicTest2")
+
+	
+	break;
+	
+	case "musicTest2":
+		audio_stop_all()
+	audio_play_sound(mus_question6,1,true)
+		scr_text("Testin2g")
+
+	
+	scr_options("Test","musicTest3")
+	break;
+	
+	case "musicTest3":
+	audio_play_sound(mus_question7,1,true)
+		audio_sound_gain(mus_question6, 0)
+	scr_text("Testing4")
+	
+	break;
+	
 	
 	case "toccata1 - shake":
 		scr_text("You reach out to shake her hand.")

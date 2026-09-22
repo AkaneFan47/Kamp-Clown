@@ -1,6 +1,6 @@
-events[0] = "testing1";
-events[0] = "test1";
-events[1] = "testing2";
+/*global.events[0] = "testing1";
+global.events[0] = "test1";
+global.events[1] = "testing2";*/
 //events[0] = "toccata1";
 //eventTime = false;
 

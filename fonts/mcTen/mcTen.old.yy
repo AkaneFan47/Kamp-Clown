@@ -1,6 +1,6 @@
 {
   "$GMFont":"",
-  "%Name":"mcFont_bigger",
+  "%Name":"mcTen",
   "AntiAlias":0,
   "applyKerning":0,
   "ascender":29,
@@ -120,7 +120,7 @@
   "last":0,
   "lineHeight":35,
   "maintainGms1Font":false,
-  "name":"mcFont_bigger",
+  "name":"mcTen",
   "parent":{
     "name":"Fonts",
     "path":"folders/Fonts.yy",
