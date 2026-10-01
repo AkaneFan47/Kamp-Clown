@@ -14,7 +14,7 @@ if(rndNum<global.energy){
 	}
 	
 	global.eventTime = true;
-	room_goto(EventROom);
+	
 	
 }else{
 	
@@ -23,3 +23,4 @@ if(rndNum<global.energy){
 	global.str -=5
 }
 global.turn +=1
+room_goto(EventROom);

@@ -3,7 +3,7 @@ event_inherited();
 
 audio_stop_sound(global.hover);
 audio_play_sound(global.hover,1,false)
-audio_sound_pitch(global.hover,1.68179260745)
+audio_sound_pitch(global.hover,global.hover2)
 
 global.stamFail = true;
 if(global.energy <= 49){

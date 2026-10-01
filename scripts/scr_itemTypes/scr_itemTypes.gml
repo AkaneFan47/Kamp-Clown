@@ -6,6 +6,13 @@ function Sword () : Item () constructor {
 }
 
 
+
+
+
+
+
+
+/*
 function Toccata () : Clown () constructor{
 	name = "Toccata"
 	str = 500;
@@ -22,3 +29,5 @@ function Radio () : Support () constructor {
 	eventList[0] = "shop1";
 	description = "This is a test Description.";
 }
+
+*/

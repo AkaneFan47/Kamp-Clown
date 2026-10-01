@@ -5,7 +5,7 @@ event_inherited();
 
 audio_stop_sound(global.hover);
 audio_play_sound(global.hover,1,false)
-audio_sound_pitch(global.hover,1.33483955699)
+audio_sound_pitch(global.hover,global.hover1)
 
 global.strFail = true;
 if(global.energy <= 54){

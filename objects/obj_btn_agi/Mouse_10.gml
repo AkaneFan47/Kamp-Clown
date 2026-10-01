@@ -3,7 +3,7 @@ event_inherited();
 
 audio_stop_sound(global.hover);
 audio_play_sound(global.hover,1,false)
-audio_sound_pitch(global.hover,1.99999961777)
+audio_sound_pitch(global.hover,global.hover3)
 
 global.agiFail = true;
 if(global.energy <= 53){
