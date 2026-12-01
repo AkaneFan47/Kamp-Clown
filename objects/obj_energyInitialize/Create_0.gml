@@ -115,6 +115,11 @@ global.failRate = 0;
 }
 
 
+if !audio_is_playing(mus_undisturbed){
+audio_play_sound(mus_undisturbed,2,true)
+} else{
+audio_sound_gain(mus_undisturbed, 1,1)
+}
 
 
 

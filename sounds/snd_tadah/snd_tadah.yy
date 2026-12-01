@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":6.134626,
+  "duration":2.057687,
   "exportDir":"",
   "name":"snd_tadah",
   "parent":{

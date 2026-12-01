@@ -45,19 +45,37 @@ if accept_key{
 		switch(pos){
 			
 			case 0: 
-			window_set_fullscreen(true)
+			if (window_get_fullscreen()) {
+			   	window_set_fullscreen(false)
+			} else {
+			  	window_set_fullscreen(true)
+			}
+
+		
 			break;
 			
 			case 1: 
-			
+			//Whatever
 			break;
 	
 			case 2:
+			//Show Controls
+			menu_level = 2;
+			controls = true;
+			
 			break;
 			case 3: menu_level = 0;	break;
 
 			
 		}
+		case 2:
+			switch(pos){
+			case 0:
+			controls = false;
+			menu_level = 1
+			break;
+			}
+		
 	}
 		
 		if _sml != menu_level {pos = 0};
