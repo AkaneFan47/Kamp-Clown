@@ -174,6 +174,12 @@ if argument_count >1 {
 		snd[page_number] = snd_srmyTalk
 	
 		break;
+		case "sarmy2":
+		speaker_Sprite[page_number] = spr_sarmy2Sprites
+		
+		snd[page_number] = snd_srmyTalk
+	
+		break;
 		
 		
 		
@@ -275,8 +281,10 @@ if argument_count >3{
 			break;
 			case "sarmy":
 			charSprite[page_number] = spr_sarmySprites
-		
 	
+			break;
+			case "sarmy2":
+			charSprite[page_number] = spr_sarmy2Sprites
 	
 			break;
 		

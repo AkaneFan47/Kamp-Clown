@@ -4,9 +4,9 @@ function scr_gameText(_text_id){
 switch(_text_id){
 
 	case"test1":
-		scr_text("I'm gonna kill myself...", "pink",999);
+		scr_text("I'm gonna kill myself...", "pink");
 			scr_textShake(10,14)
-			scr_text("Your Jordans... are fake as fuck.", "genesis",999,1);
+			scr_text("Your Jordans... are fake as fuck.", "genesis",1,1);
 			scr_textFloat(20,32);scr_textColor(20,32,c_red,c_red,c_orange,c_orange);
 		scr_text("i like porn! especially gay porn! #fujoshi4life", "sarmy",19);
 		scr_text("Hi, Im jello! I speak for da trees!", "jello",1);
@@ -56,7 +56,7 @@ switch(_text_id){
 		break;
 		
 	case "testing1":
-	
+	draw_sprite(spr_backgrounds,sprite_index,0,0)
 	drawSprite = true;
 	
 	scr_text("Event 1");
@@ -65,12 +65,14 @@ switch(_text_id){
 	break;
 	
 	case "shop1":
-	scr_text("Sup")
-	scr_text("buy my stuff")
+	draw_sprite(spr_backgrounds,sprite_index,0,0)
+	scr_text("Sup", "sarmy",2)
+	scr_text("buy my stuff","sarmy",1)
+	scr_text("Woah there's two of us!","sarmy",11,2, "sarmy2",11,3)
 	break;
 	
 	case "testing2":
-	
+	draw_sprite(spr_backgrounds,sprite_index,0,0)
 	//scr_showSprite(2,"radio",2,4)
 	scr_text("Holy shit this actually works", "toccata", 12, 2,"emma",0,3);
 	//scr_showSprite(2,"radio",5,4)
@@ -84,6 +86,8 @@ switch(_text_id){
 	break;
 	
 	case "testing3":
+	
+	draw_sprite(spr_backgrounds,sprite_index,0,0)
 	
 	scr_text("Event 3");
 	break;
@@ -130,6 +134,10 @@ switch(_text_id){
 	
 	break;
 	
+	case "stat":
+	
+	scr_text("Increased stat.");
+	break;
 	
 	case "toccata1 - shake":
 		scr_text("You reach out to shake her hand.")

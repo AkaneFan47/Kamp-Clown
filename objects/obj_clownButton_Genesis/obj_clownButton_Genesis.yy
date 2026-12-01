@@ -37,8 +37,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_test_sta",
-    "path":"sprites/spr_test_sta/spr_test_sta.yy",
+    "name":"spr_iconGenesis",
+    "path":"sprites/spr_iconGenesis/spr_iconGenesis.yy",
   },
   "spriteMaskId":null,
   "visible":true,

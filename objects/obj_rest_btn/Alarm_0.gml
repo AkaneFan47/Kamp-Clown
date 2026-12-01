@@ -16,4 +16,8 @@ global.energy = global.energy + 20
 if(global.energy>100){
 global.energy = 100
 }
+
+global.eventTime = true;
 global.turn +=1
+
+instance_create_depth(0,0,-999,obj_loading)

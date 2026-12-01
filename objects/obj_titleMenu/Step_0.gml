@@ -1,9 +1,9 @@
 
-up_key = keyboard_check_pressed(vk_up)
-down_key = keyboard_check_pressed(vk_down)
+up_key = keyboard_check_pressed(vk_up) || mouse_wheel_up()
+down_key = keyboard_check_pressed(vk_down)|| mouse_wheel_down()
 accept_key = keyboard_check_pressed(vk_space) || keyboard_check_pressed(ord("Z"))|| keyboard_check_pressed(vk_enter) || mouse_check_button_pressed(mb_left) || keyboard_check(vk_control)
 
-instance_destroy(obj_energyBar)
+instance_destroy(obj_energyInitialize)
 instance_destroy(obj_turn)
 
 
@@ -25,7 +25,9 @@ if accept_key{
 			switch(pos){
 
 			case 0:
-				room_goto(ClownChoose); break;
+				room_goto(ClownChoose); 
+				audio_stop_all()
+				break;
 	
 			case 1: menu_level = 1;
 					

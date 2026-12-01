@@ -1,4 +1,6 @@
 // Inherit the parent event
 event_inherited();
-
-sprite_index = spr_speakBlock
+audio_play_sound(snd_tct1,2,false,1,0,random_range(.9,1.2))
+image_yscale = 1.25
+image_xscale = 1.25
+image_index = 1;

@@ -1,4 +1,4 @@
 // Inherit the parent event
 event_inherited();
 
-sprite_index = spr_textbox
+image_index = 0;

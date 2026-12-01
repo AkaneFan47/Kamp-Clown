@@ -37,8 +37,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_textbox",
-    "path":"sprites/spr_textbox/spr_textbox.yy",
+    "name":"spr_iconToccata",
+    "path":"sprites/spr_iconToccata/spr_iconToccata.yy",
   },
   "spriteMaskId":null,
   "visible":true,

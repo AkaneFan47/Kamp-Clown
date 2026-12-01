@@ -19,10 +19,12 @@ if(rndNum<global.energy){
 	
 }else{
 	
+	global.eventTime = true;
 	global.energy = global.energy + 5
 	audio_play_sound(snd_explosion,1,false)
 
 global.agi -=5
 }
 global.turn +=1
-room_goto(EventROom);
+
+instance_create_depth(0,0,-999,obj_loading)

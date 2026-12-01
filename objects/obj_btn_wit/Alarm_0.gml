@@ -16,12 +16,37 @@ if(rndNum<global.energy){
 	global.wit +=5
 	global.eventTime = true;
 	
+	
+	
 }else{
 	
+	global.eventTime = true;
 	global.energy = global.energy + 5
 	audio_play_sound(snd_explosion,1,false)
 
 global.wit -=5
 }
+
+
+
 global.turn +=1
-room_goto(EventROom);
+
+//Currently only on wit, add to other buttons once the events have been written
+//These will be main story events. Figure out how to make it different per clown
+
+if(global.turn == 2){
+global.turnEvent = "testing1"
+}else if (global.turn == 5){
+global.turnEvent = "testing2"
+}else if (global.turn == 8){
+global.turnEvent = "testing2"
+}else if (global.turn == 11){
+global.turnEvent = "testing2"
+}else if (global.turn == 18){
+global.turnEvent = "testing2"
+}else if (global.turn == 20){
+global.turnEvent = "testing2"
+}
+
+
+instance_create_depth(0,0,-999,obj_loading)

@@ -6,7 +6,22 @@ function Sword () : Item () constructor {
 }
 
 
-
+function Pie () : Item () constructor{
+	name = "Pie";
+	price = 10;
+	description = "APples";
+	spr = spr_exit_btn;
+	
+	strAdd = 100;
+	stmAdd = 0;
+	agiAdd = 5555555;
+	witAdd = 0;
+	
+	status = 0;
+	monAdd = 0;
+	energyAdd = 123;
+	
+}
 
 
 

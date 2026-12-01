@@ -173,7 +173,14 @@ if acceptKey{
 			if option_number > 0 {
 				create_textbox(option_link_id[option_pos]);
 			}else{	
-				global.eventTime = false;
+				
+				if !(global.turnEvent = ""){
+					global.turnEvent = "";
+				}else{
+					global.eventTime = false;
+				}
+			
+				
 			}
 			
 		instance_destroy();
@@ -189,7 +196,7 @@ if acceptKey{
 	
 	
 
-
+draw_sprite(spr_backgrounds,sprite_index,0,0)
 
 
 //draw the textbox

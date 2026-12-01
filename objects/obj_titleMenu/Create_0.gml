@@ -20,3 +20,10 @@ menu_level = 0;
 
 
 clown = 0;
+
+audio_play_sound(mus_question1,1,true)
+	audio_play_sound(mus_question2,2,true,1)
+	audio_play_sound(mus_question3,3,true,1)
+	audio_play_sound(mus_question4,4,true,1)
+	audio_play_sound(mus_question5,5,true,1)
+	

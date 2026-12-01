@@ -1,4 +1,4 @@
-/* if (!shopOpen){
+ if (!shopOpen){
  shopOpen = true;
  global.shop = true;
  
@@ -16,11 +16,11 @@
 	}
 	
 	
-	if (keyboard_check_pressed(vk_up){
+	if (keyboard_check_pressed(vk_up)){
 	selected--;
 	if (selected < 0) selected = itemcount -1;
 	}
 	
 
  
- }*/
+ }
