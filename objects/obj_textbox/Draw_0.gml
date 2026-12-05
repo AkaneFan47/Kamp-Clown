@@ -171,6 +171,7 @@ if acceptKey{
 		else{
 			//link text for options
 			if option_number > 0 {
+				
 				create_textbox(option_link_id[option_pos]);
 			}else{	
 				
@@ -180,9 +181,10 @@ if acceptKey{
 					global.eventTime = false;
 				}
 			
-				
-			}
 			
+			}
+
+
 		instance_destroy();
 		}
 	

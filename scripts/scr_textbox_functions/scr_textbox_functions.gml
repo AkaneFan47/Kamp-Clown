@@ -212,6 +212,14 @@ if argument_count >1 {
 		snd[page_number] = snd_rngTalk
 		break;
 		
+		case "ringP":
+		speaker_Sprite[page_number] = spr_pink_sprites
+		
+		snd[page_number] = snd_rngTalk
+		case "ringG":
+		speaker_Sprite[page_number] = spr_genesisSprites
+		
+		snd[page_number] = snd_rngTalk
 	
 	}
 	

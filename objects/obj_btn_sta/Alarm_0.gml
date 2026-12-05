@@ -24,6 +24,15 @@ global.stm -=5
 }
 
 global.turn +=1
+if(global.turn == 2){
+global.turnEvent = "RingEvent"
+}else if (global.turn == 15){
+
+
+}
+
+
+
 if failed{
 instance_create_depth(0,0,-999,obj_failed)
 }else{

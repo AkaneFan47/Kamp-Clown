@@ -1,7 +1,10 @@
 // Inherit the parent event
 event_inherited();
 failFinal = false;
-
+drawTally = true;
+	call_later(2, time_source_units_seconds, function(){ 
+		drawTally = false;
+		});
 rndNum = irandom(250)
 
 if (rndNum < global.str){
@@ -53,8 +56,10 @@ failFinal = true;
 }
 
 global.eventTime = true
-
+audio_stop_all()
 if(failFinal){
+	
+
 	room_goto(FinalLoss);
 }
 else{

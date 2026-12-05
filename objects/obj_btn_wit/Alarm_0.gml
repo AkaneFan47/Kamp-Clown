@@ -36,8 +36,8 @@ global.turn +=1
 //These will be main story events. Figure out how to make it different per clown
 
 if(global.turn == 2){
-global.turnEvent = "testing1"
-}else if (global.turn == 5){
+global.turnEvent = "RingEvent"
+}/*else if (global.turn == 5){
 global.turnEvent = "testing2"
 }else if (global.turn == 8){
 global.turnEvent = "testing2"
@@ -48,7 +48,7 @@ global.turnEvent = "testing2"
 }else if (global.turn == 20){
 global.turnEvent = "testing2"
 }
-
+*/
 if failed{
 instance_create_depth(0,0,-999,obj_failed)
 }else{

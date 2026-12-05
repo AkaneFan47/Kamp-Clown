@@ -55,7 +55,14 @@ if accept_key{
 			break;
 			
 			case 1: 
-			//Whatever
+			if(mute){
+				mute = false;
+				audio_master_gain(1)
+			}else{
+				mute = true;
+				audio_master_gain(0)
+			}
+		
 			break;
 	
 			case 2:

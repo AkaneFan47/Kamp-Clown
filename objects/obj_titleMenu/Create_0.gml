@@ -4,6 +4,8 @@ height = 104;
 op_border = 8;
 op_space = 42;
 
+mute = false;
+
 pos = 0;
 
 option[0,0] = "Start"
@@ -11,7 +13,7 @@ option[0,1] = "Settings"
 option[0,2] = "Exit" 
 
 option[1,0] = "Fullscreen"
-option[1,1] = "Audio(?)"
+option[1,1] = "Mute Audio"
 option[1,2] = "Controls"
 option[1,3] = "Back"
 

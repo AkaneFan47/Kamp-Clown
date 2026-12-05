@@ -20,4 +20,9 @@ global.energy = 100
 global.eventTime = true;
 global.turn +=1
 
+
+if(global.turn == 2){
+global.turnEvent = "RingEvent"
+}
+
 instance_create_depth(0,0,-999,obj_loading)

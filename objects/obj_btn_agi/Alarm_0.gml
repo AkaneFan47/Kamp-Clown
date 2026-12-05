@@ -27,6 +27,11 @@ global.agi -=5
 }
 global.turn +=1
 
+
+if(global.turn == 2){
+global.turnEvent = "RingEvent"
+}
+
 if failed{
 instance_create_depth(0,0,-999,obj_failed)
 }else{
